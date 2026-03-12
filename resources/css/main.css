@@ -1,0 +1,78 @@
+
+body{
+font-family:'Unbounded', sans-serif;
+cursor:none;
+}
+
+/* CUSTOM CURSOR */
+.cursor{
+width:20px;
+height:20px;
+border:2px solid orange;
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+transition:transform .15s ease;
+z-index:9999;
+}
+
+.cursor-dot{
+width:6px;
+height:6px;
+background:orange;
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:9999;
+}
+
+/* HERO TEXT ANIMATION */
+.hero-text{
+opacity:0;
+transform:translateY(60px);
+transition:all .8s ease;
+}
+
+.hero-text.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* BUTTON HOVER */
+.hero-btn{
+transition:all .3s ease;
+}
+
+.hero-btn:hover{
+transform:translateY(-4px) scale(1.05);
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* TITLE HOVER */
+.hero-title span{
+transition:all .4s ease;
+}
+
+.hero-title:hover span{
+letter-spacing:4px;
+}
+
+/* FLOATING CARD */
+.show-card{
+animation:float 6s ease-in-out infinite;
+transition:all .4s ease;
+}
+
+.show-card:hover{
+transform:scale(1.05);
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+}
+
+

@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Backend Coders</title>
-     {{-- @vite('resources/css/app.css') --}}
+     <!-- {{-- @vite('resources/css/app.css') --}} -->
+      <!-- Unbounded Font -->
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;400;600;800&display=swap" rel="stylesheet">
+<!-- main css -->
+
      <script src="https://cdn.tailwindcss.com"></script>
 
      {{-- animatin  --}}
@@ -16,10 +20,44 @@
 
     <div>
             @yield('content')
-    <h1 class="text-md text-red-600">hiiiiiii</h1>
+   <div class="cursor"></div>
+<div class="cursor-dot"></div>
     </div>
 
     @include('component.footer')
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+
+const cursor = document.querySelector(".cursor");
+const cursorDot = document.querySelector(".cursor-dot");
+
+window.addEventListener("mousemove", (e) => {
+
+cursor.style.left = e.clientX + "px";
+cursor.style.top = e.clientY + "px";
+
+cursorDot.style.left = e.clientX + "px";
+cursorDot.style.top = e.clientY + "px";
+
+});
+
+
+/* Hover animation */
+
+document.querySelectorAll("a, button").forEach(el => {
+
+el.addEventListener("mouseenter", () => {
+cursor.classList.add("hover");
+});
+
+el.addEventListener("mouseleave", () => {
+cursor.classList.remove("hover");
+});
+
+});
+
+});
+</script>
 
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
